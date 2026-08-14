@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Your Name — Personal Brand Template 1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ========== CSS VARIABLES & RESET ========== */
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface-2: #1a1a24;
+            --text: #f0f0f5;
+            --text-muted: #a0a0b0;
+            --text-secondary: #c8c8d4;
+            --accent-1: #00d4ff;
+            --accent-2: #7b61ff;
+            --accent-3: #ff4d6d;
+            --gradient: linear-gradient(135deg, #00d4ff, #7b61ff);
+            --border: rgba(255,255,255,0.08);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --container: 1200px;
+            --font-body: 'Inter', sans-serif;
+            --font-heading: 'Space Grotesk', sans-serif;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            border-radius: var(--radius-sm);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: min(var(--container), 92%);
+            margin: 0 auto;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-head {
+            margin-bottom: 60px;
+        }
+
+        .eyebrow {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-1);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 30px;
+            height: 2px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--text-muted);
+            max-width: 700px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: #fff;
+            background-size: 200% 200%;
+            animation: gradientShift 4s ease infinite;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.05);
+            color: var(--text);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--accent-1);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ========== NAVIGATION ========== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10,10,15,0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: min(var(--container), 92%);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+            padding: 8px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text);
+            transition: var(--transition);
+        }
+
+        .menu-toggle.open span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        .menu-toggle.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-toggle.open span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(123,97,255,0.3), transparent 70%);
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0,212,255,0.15), transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.05;
+        }
+
+        .hero-text h1 .gradient-text {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 550px;
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-visual {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .hero-img {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .hero-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-card .card-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--accent-1);
+            margin-bottom: 10px;
+        }
+
+        .hero-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* ========== ABOUT ========== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-visual {
+            position: relative;
+        }
+
+        .about-visual img {
+            border-radius: var(--radius);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .about-quote {
+            margin-top: 32px;
+            background: var(--surface);
+            border-left: 4px solid var(--accent-2);
+            padding: 24px 28px;
+            border-radius: 0 var(--radius) var(--radius) 0;
+        }
+
+        .about-quote p {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .about-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 30px;
+        }
+
+        .about-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--text-secondary);
+        }
+
+        .about-list li::before {
+            content: '▹';
+            color: var(--accent-1);
+            font-weight: bold;
+        }
+
+        /* ========== PRACTICE ========== */
+        .practice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .practice-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px;
+            transition: var(--transition);
+        }
+
+        .practice-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0,212,255,0.4);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .practice-card .icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .practice-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .practice-card p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ========== WORK / PORTFOLIO ========== */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .work-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(123,97,255,0.4);
+        }
+
+        .work-img {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .work-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .work-card:hover .work-img img {
+            transform: scale(1.05);
+        }
+
+        .work-body {
+            padding: 24px;
+        }
+
+        .work-body .tag {
+            display: inline-block;
+            background: rgba(0,212,255,0.1);
+            color: var(--accent-1);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .work-body h3 {
+            margin-bottom: 8px;
+        }
+
+        .work-body p {
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .work-body a {
+            color: var(--accent-1);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition);
+        }
+
+        .work-body a:hover {
+            gap: 10px;
+        }
+
+        /* ========== WRITING ========== */
+        .writing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .writing-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: var(--transition);
+        }
+
+        .writing-card:hover {
+            border-color: rgba(255,77,109,0.4);
+        }
+
+        .writing-card .meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-3);
+            margin-bottom: 10px;
+        }
+
+        .writing-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .writing-card p {
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+
+        .writing-card a {
+            color: var(--accent-3);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* ========== PROGRAMS & MENTORING ========== */
+        .program-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--gradient);
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent-2);
+            box-shadow: 0 0 30px rgba(123,97,255,0.15);
+        }
+
+        .pricing-card .tier {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-1);
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .price {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul {
+            margin: 20px 0 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pricing-card li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .pricing-card li::before {
+            content: '✓';
+            color: var(--accent-2);
+            font-weight: bold;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ========== CONTACT ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 16px;
+        }
+
+        .contact-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+        }
+
+        .contact-form {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-1);
+            box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,212,255,0.2);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-grid h4 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        .footer-grid a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+
+        .footer-grid a:hover {
+            color: var(--accent-1);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: var(--bg);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 20px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border);
+                transform: translateY(-120%);
+                transition: var(--transition);
+            }
+
+            .nav-links.open {
+                transform: translateY(0);
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-img img {
+                height: 350px;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="#home" class="logo">Brand<span>Name</span></a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#practice">Practice</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#writing">Writing</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#mentoring">Mentoring</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Invite Now →</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+    <div class="container hero-content">
+        <div class="hero-text">
+            <div class="eyebrow">Personal Brand</div>
+            <h1>Making Learning <span class="gradient-text">Visible</span>, Human, and Transformational.</h1>
+            <p>Your Name is an entrepreneur, educator, visual facilitator, and AI‑learning innovator working at the intersection of human growth, technology, creativity, and systems change.</p>
+            <div class="hero-actions">
+                <a href="#practice" class="btn btn-primary">Explore Practice →</a>
+                <a href="#contact" class="btn btn-secondary">Invite Your Name</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-img">
+                <img src="https://tzeyasmin.my/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-02-at-16.35.54.jpeg" alt="Your Name" />
+            </div>
+            <div class="hero-card">
+                <div class="card-label">Core Lens</div>
+                <h3>Where science, learning, creativity, and technology meet.</h3>
+                <p>A personal platform for thought leadership, practice, collaboration, and transformation work.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">About</div>
+            <h2>A life of learning, building, drawing, and transforming.</h2>
+        </div>
+        <div class="about-grid">
+            <div class="about-visual">
+                <img src="https://neoone.com.my/wp-content/uploads/2025/10/Yasmin-yellow-circle-1024x1024.png" alt="Your Name" />
+                <div class="about-quote">
+                    <p>"Learning becomes powerful when people can see themselves, their ideas, and their possibilities more clearly."</p>
+                </div>
+            </div>
+            <div>
+                <p style="font-size:1.1rem; margin-bottom:20px;">Your Name is a technopreneur, educator, researcher, visual facilitator, and learning strategist working across AI, visual learning, entrepreneurship, and human transformation.</p>
+                <p style="margin-bottom:20px;">Her practice brings together accelerated learning, visual facilitation, DoodleNotes, entrepreneurship, ecosystem development, and AI‑enhanced education. Instead of treating learning as passive information transfer, she explores how ideas can be made visible, experienced, shared, and transformed into meaningful action.</p>
+                <ul class="about-list">
+                    <li>Founder & Managing Director, neOOne Associates (placeholder)</li>
+                    <li>CEO, Lakar Technologies (placeholder)</li>
+                    <li>Accelerated Learning Master Practitioner</li>
+                    <li>Visual Facilitator</li>
+                    <li>Regional education and innovation ecosystem builder</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PRACTICE ================= -->
+<section class="section" id="practice">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Practice Areas</div>
+            <h2>Four connected ways of helping people learn, see, build, and grow.</h2>
+        </div>
+        <div class="practice-grid">
+            <div class="practice-card">
+                <div class="icon">🤖</div>
+                <h3>AI‑Enhanced Learning</h3>
+                <p>Designing technology‑enabled learning experiences that make knowledge more visual, accessible, and inclusive.</p>
+            </div>
+            <div class="practice-card">
+                <div class="icon">✏️</div>
+                <h3>Visual Facilitation</h3>
+                <p>Using visual thinking, generative scribing, and facilitation to help people see ideas, patterns, and meaning more clearly.</p>
+            </div>
+            <div class="practice-card">
+                <div class="icon">🚀</div>
+                <h3>Venture Building</h3>
+                <p>Supporting venture development, ecosystem growth, innovation strategy, and future‑proofed ventures.</p>
+            </div>
+            <div class="practice-card">
+                <div class="icon">🌱</div>
+                <h3>Human Growth & Transformation</h3>
+                <p>Creating learning experiences that support reflection, self‑awareness, leadership, and organisational change.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WORK ================= -->
+<section class="section" id="work" style="background: var(--surface);">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Selected Work</div>
+            <h2>Work that connects learning, technology, and systems change.</h2>
+        </div>
+        <div class="work-grid">
+            <!-- Work cards: using original images and descriptions, but links replaced with # -->
+            <div class="work-card">
+                <div class="work-img"><img src="https://letslakar.com/wp-content/uploads/2024/01/letslakar-imagination-768x432.png" alt="Lakar visual learning" /></div>
+                <div class="work-body">
+                    <span class="tag">Lakar Technologies</span>
+                    <h3>AI‑powered speech‑to‑visual learning notes</h3>
+                    <p>A venture exploring real‑time visual learning notes powered by generative AI, developed from graphic recording and inclusive education practice.</p>
+                    <a href="#">View Project →</a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"><img src="https://tzeyasmin.my/wp-content/uploads/2026/07/woork-photo-1.jpeg" alt="Social Innovation Bootcamp" /></div>
+                <div class="work-body">
+                    <span class="tag">HackaDev · UNDP Sri Lanka</span>
+                    <h3>Social Innovation Bootcamp</h3>
+                    <p>A social innovation and entrepreneurship programme designed to support youth development, bilingual facilitation, and local trainer capacity‑building.</p>
+                    <a href="#">View Case Study →</a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"><img src="https://tzeyasmin.my/wp-content/uploads/2026/07/mbo.jpeg" alt="MBO Cinema" /></div>
+                <div class="work-body">
+                    <span class="tag">MBO Cinema</span>
+                    <h3>Customer Service SOP Project</h3>
+                    <p>A design thinking and customer experience project focused on service consistency, staff ownership, customer journeys, and operational transformation.</p>
+                    <a href="#">View Case Study →</a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"><img src="https://tzeyasmin.my/wp-content/uploads/2026/07/finco-enhanced-e1783592524790.jpg" alt="FINCO GOOD SENS" /></div>
+                <div class="work-body">
+                    <span class="tag">FINCO GOOD SENS</span>
+                    <h3>Financial Literacy &amp; Social Enterprise</h3>
+                    <p>A financial literacy initiative combining social entrepreneurship, game‑based learning, student enterprise, and school‑level capability building.</p>
+                    <a href="#">View Programme →</a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"><img src="https://tzeyasmin.my/wp-content/uploads/2026/07/train-the-trainer.jpeg" alt="Train-The-Trainer" /></div>
+                <div class="work-body">
+                    <span class="tag">MOHE · MaGIC · UKM</span>
+                    <h3>Train‑The‑Trainer: Social Enterprise</h3>
+                    <p>A virtual learning and content production initiative equipping public university lecturers to teach social enterprise through structured modules and LMS delivery.</p>
+                    <a href="#">View Case Study →</a>
+                </div>
+            </div>
+            <div class="work-card">
+                <div class="work-img"><img src="https://images.squarespace-cdn.com/content/v1/58380f23e6f2e1fa62cb583d/1532907570833-MOPPTEHSJ440USWATDIO/Social-enterprise-accelerator-asia" alt="Visual facilitation" /></div>
+                <div class="work-body">
+                    <span class="tag">Visual facilitation</span>
+                    <h3>Making thinking visible</h3>
+                    <p>Visual facilitation, DoodleNotes, graphic recording, and AI‑enhanced learning approaches that help people see, remember, and act on complex ideas.</p>
+                    <a href="#">Read Interview →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= WRITING ================= -->
+<section class="section" id="writing">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Writing &amp; Reflections</div>
+            <h2>Thoughts on learning, AI, visual thinking, innovation, and human growth.</h2>
+        </div>
+        <div class="writing-grid">
+            <div class="writing-card">
+                <div class="meta">Published Interview</div>
+                <h3>Designing holistically to create positive social impact.</h3>
+                <p>A real interview on human‑centered design, story practice, accelerated learning, and social innovation in Asia.</p>
+                <a href="#">Read More →</a>
+            </div>
+            <div class="writing-card">
+                <div class="meta">Portfolio Reflection</div>
+                <h3>HackaDev: designing social innovation learning across languages.</h3>
+                <p>A reflection on curriculum design, local trainer development, and youth social innovation in Sri Lanka.</p>
+                <a href="#">Read More →</a>
+            </div>
+            <div class="writing-card">
+                <div class="meta">Portfolio Reflection</div>
+                <h3>MBO Cinema: using design thinking to redesign service experience.</h3>
+                <p>A case reflection on empathy work, customer journey insights, SOP redesign, and staff ownership.</p>
+                <a href="#">Read More →</a>
+            </div>
+            <div class="writing-card">
+                <div class="meta">Portfolio Reflection</div>
+                <h3>FINCO GOOD SENS: financial literacy through social enterprise.</h3>
+                <p>A real programme reflection on financial literacy, student enterprise, school engagement, and curriculum support tools.</p>
+                <a href="#">Read More →</a>
+            </div>
+            <div class="writing-card">
+                <div class="meta">Lakar Technologies</div>
+                <h3>From graphic recording to AI‑powered visual learning notes.</h3>
+                <p>A venture story connecting graphic facilitation, generative AI, accessibility, and real‑time learning support.</p>
+                <a href="#">Read More →</a>
+            </div>
+            <div class="writing-card">
+                <div class="meta">Professional Profile</div>
+                <h3>Learning, AI, innovation, and human growth.</h3>
+                <p>A current profile of work across neOOne, Lakar, DoodleNotes, AI‑enhanced visual learning, and ecosystem growth.</p>
+                <a href="#">Read More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROGRAMS ================= -->
+<section class="section" id="programs" style="background: var(--surface);">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Programs / Speaking</div>
+            <h2>Speaking, workshops, facilitation, and advisory formats.</h2>
+        </div>
+        <div class="program-tabs">
+            <button class="tab-btn active" data-tab="keynotes">Keynotes</button>
+            <button class="tab-btn" data-tab="workshops">Workshops</button>
+            <button class="tab-btn" data-tab="audiences">Audiences</button>
+        </div>
+        <div class="tab-content active" id="keynotes">
+            <div class="practice-grid">
+                <div class="practice-card">
+                    <h3>AI and the Future of Learning</h3>
+                    <p>How emerging technology can support more visual, inclusive, and human learning experiences.</p>
+                </div>
+                <div class="practice-card">
+                    <h3>Making Thinking Visible</h3>
+                    <p>How visual thinking, DoodleNotes, and facilitation change how people understand and remember ideas.</p>
+                </div>
+                <div class="practice-card">
+                    <h3>Human Growth in Systems Change</h3>
+                    <p>What transformation requires from individuals, teams, organisations, and ecosystems.</p>
+                </div>
+            </div>
+        </div>
+        <div class="tab-content" id="workshops">
+            <div class="practice-grid">
+                <div class="practice-card"><h3>DoodleNotes for Learning</h3><p>Hands‑on visual learning sessions for educators, students, teams, and facilitators.</p></div>
+                <div class="practice-card"><h3>Visual Facilitation Labs</h3><p>Helping teams capture ideas, align around meaning, and move conversations forward.</p></div>
+                <div class="practice-card"><h3>Innovation &amp; Venture Thinking</h3><p>Workshops on business models, opportunity design, ecosystem growth, and entrepreneurship.</p></div>
+                <div class="practice-card"><h3>AI‑Enhanced Learning Design</h3><p>Using AI responsibly to create more accessible, engaging, and visual learning experiences.</p></div>
+                <div class="practice-card"><h3>Leadership Reflection Sessions</h3><p>Facilitated experiences for leaders and teams to reflect, align, and act.</p></div>
+                <div class="practice-card"><h3>Custom Learning Journeys</h3><p>Tailored programs for organisational transformation, capability building, and ecosystem development.</p></div>
+            </div>
+        </div>
+        <div class="tab-content" id="audiences">
+            <div class="practice-grid">
+                <div class="practice-card"><h3>Educators</h3><p>Schools, universities, learning teams, and education communities.</p></div>
+                <div class="practice-card"><h3>Organisations</h3><p>Leaders, HR, L&amp;D teams, and transformation teams.</p></div>
+                <div class="practice-card"><h3>Entrepreneurs</h3><p>Founders, venture builders, innovators, and ecosystem players.</p></div>
+                <div class="practice-card"><h3>Communities</h3><p>Social impact projects, learning communities, and youth initiatives.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= MENTORING ================= -->
+<section class="section" id="mentoring">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Mentoring</div>
+            <h2>A structured programme for knowledge professionals ready to build a freedom‑based expert business.</h2>
+        </div>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="tier">Tier 1 · Self‑Directed</div>
+                <div class="price">RM 160</div>
+                <ul>
+                    <li>All 8 weekly programme templates</li>
+                    <li>Step‑by‑step written instructions</li>
+                    <li>Positioning Statement Canvas</li>
+                    <li>Customer Pain &amp; Value Map</li>
+                    <li>Premium Offer Blueprint</li>
+                    <li>Business Model Canvas guide</li>
+                </ul>
+                <a href="#" class="btn btn-secondary">Get the Template Kit →</a>
+            </div>
+            <div class="pricing-card featured">
+                <div class="tier">Tier 2 · Try the Mentoring</div>
+                <div class="price">RM 500</div>
+                <ul>
+                    <li>2 x live 1‑on‑1 mentoring sessions</li>
+                    <li>1–2 hours per session</li>
+                    <li>Focus: market segmentation</li>
+                    <li>Feedback on offer, positioning, or proposal</li>
+                    <li>Session recording provided</li>
+                    <li>RM500 credited toward Tier 3</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Book Your Sessions →</a>
+            </div>
+            <div class="pricing-card">
+                <div class="tier">Tier 3 · Full Premium Programme</div>
+                <div class="price">RM 5,000</div>
+                <ul>
+                    <li>8 x live mentoring sessions</li>
+                    <li>Full templates &amp; frameworks library</li>
+                    <li>Weekly Q&amp;A &amp; office hours</li>
+                    <li>Feedback on offers, positioning &amp; proposals</li>
+                    <li>Business plan review</li>
+                    <li>Bonus: Discovery Call, Plan Review, Resource Library</li>
+                </ul>
+                <a href="#" class="btn btn-secondary">Send "READY" →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="section-head">
+            <div class="eyebrow">Contact</div>
+            <h2>Start a conversation with Your Name.</h2>
+            <p>For speaking, workshops, consulting, collaboration, media, or advisory opportunities, use the form below.</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Enquiry Form</h3>
+                <p style="margin-bottom:30px;">Tell us what you are exploring. This form helps understand the context, purpose, and best next step for your enquiry.</p>
+                <div class="info-item">📧 <span>hello@yourdomain.com</span></div>
+                <div class="info-item">📱 <span>+60 12-345 6789</span></div>
+                <div class="info-item">🔗 <span>LinkedIn · yourhandle</span></div>
+            </div>
+            <form class="contact-form" action="#" method="post">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+                <div class="form-group">
+                    <label for="organisation">Organisation</label>
+                    <input type="text" id="organisation" name="organisation" />
+                </div>
+                <div class="form-group">
+                    <label for="purpose">Purpose of enquiry</label>
+                    <select id="purpose" name="purpose">
+                        <option>Speaking</option>
+                        <option>Workshop</option>
+                        <option>Consulting</option>
+                        <option>Collaboration</option>
+                        <option>Media</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Send Enquiry →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4>Brand<span>Name</span></h4>
+                <p style="color:var(--text-muted); max-width:350px;">Making learning visible, human, and transformational through visual thinking, AI‑enhanced learning, entrepreneurship, and human‑centered growth.</p>
+            </div>
+            <div>
+                <h4>Navigation</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#practice">Practice</a>
+                <a href="#work">Work</a>
+                <a href="#writing">Writing</a>
+                <a href="#programs">Programs</a>
+                <a href="#mentoring">Mentoring</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div>
+                <h4>Connect</h4>
+                <a href="#">LinkedIn</a>
+                <a href="#">Email</a>
+                <a href="#">Website</a>
+                <a href="#">Company</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Copyright © Your Name. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('open');
+        navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menuToggle.classList.remove('open');
+            navLinks.classList.remove('open');
+        });
+    });
+
+    // Tab functionality for Programs section
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.tab;
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            tabContents.forEach(c => {
+                c.classList.remove('active');
+                if (c.id === target) c.classList.add('active');
+            });
+        });
+    });
+
+    // Smooth scroll for anchor links (native CSS handles it, but this ensures offset)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>
